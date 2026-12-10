@@ -10,7 +10,7 @@ description: >-
 
 Help the user **build their own integration** against the **DocHub Public API**. Prefer writing code in their project over one-off live API probes unless they ask to debug against a sandbox.
 
-If they want to act in a **connected DocHub account** (list documents, fill fields, prepare or send a sign request), use the DocHub MCP tools from `https://dochub.com/mcp` instead of scaffolding an integration. Do not use MCP as a substitute for writing the user’s app.
+If they want to act in a **connected DocHub account** (list documents, generate a document, upload a file, fill fields, prepare or send a sign request), use the DocHub MCP tools from `https://dochub.com/mcp` instead of scaffolding an integration. The account skills cover those tools: `dochub-generate-documents`, `dochub-upload-documents`, `dochub-fill-form-fields` and `dochub-send-for-signature`. Do not use MCP as a substitute for writing the user’s app.
 
 ## Source of truth
 

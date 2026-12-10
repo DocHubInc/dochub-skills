@@ -1,9 +1,10 @@
 ---
 name: dochub-documents
 description: >-
-  Use when creating, uploading, importing or copying documents, listing or
-  managing documents and document roles, or fetching PDF URLs. Read the portal
-  guides and OpenAPI.
+  Use when working with DocHub documents or templates in code: uploading a
+  file, importing one from a URL, copying a document or template, listing
+  documents, managing document roles, or downloading a PDF, including the
+  signed PDF. Read the portal guides and OpenAPI.
 ---
 
 # Documents
