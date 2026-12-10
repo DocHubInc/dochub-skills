@@ -1,6 +1,6 @@
 ---
 name: dochub-fill-form-fields
-description: "Fill in the form fields of a document in the user's DocHub account: text, date, and checkbox fields the user completes themselves. Use when the user wants to fill out or complete a form in DocHub, set or change field values on a DocHub document, or asks what fields a document has; not for drafting new documents, assigning fields to signers, or sending documents for signature."
+description: "Fill in the form fields of a document in the user's own DocHub account through the DocHub MCP tools: text, date, and checkbox fields the user completes themselves. Use when the user wants to fill out or complete a form in DocHub, set or change field values on a DocHub document, or asks what fields a document has; not for drafting new documents, assigning fields to signers, sending documents for signature, or writing code against the DocHub API."
 ---
 
 # Fill form fields with DocHub

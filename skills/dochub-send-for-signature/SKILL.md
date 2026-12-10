@@ -1,6 +1,6 @@
 ---
 name: dochub-send-for-signature
-description: "Send a document out for e-signature with DocHub: prepare a sign request from a document or a template, assign form fields to signers, send it once the user approves, and check who has signed. Use when the user wants other people to sign a document in DocHub or asks about the status of a DocHub sign request; not for drafting a document, uploading a file, or filling in a form the user completes themselves."
+description: "Send a document in the user's own DocHub account out for e-signature through the DocHub MCP tools: prepare a sign request from a document or a template, assign form fields to signers, send it once the user approves, and check who has signed. Use when the user wants other people to sign a document in DocHub or asks about the status of a DocHub sign request; not for drafting a document, uploading a file, filling in a form the user completes themselves, or writing code that sends sign requests through the DocHub API."
 ---
 
 # Send documents for signature with DocHub

@@ -1,6 +1,6 @@
 ---
 name: dochub-generate-documents
-description: "Draft a new PDF document with DocHub, such as a contract, agreement, invoice, lease, NDA, letter, or receipt, from the user's description, and revise a document DocHub generated earlier in the conversation. Use when the user asks to draft, write up, or generate one of these documents in or with DocHub; not for editing other existing documents or for sending documents for signature."
+description: "Draft a new PDF document in the user's own DocHub account through the DocHub MCP tools, such as a contract, agreement, invoice, lease, NDA, letter, or receipt, from the user's description, and revise a document DocHub generated earlier in the conversation. Use when the user asks to draft, write up, or generate one of these documents in or with DocHub; not for editing other existing documents, for sending documents for signature, or for writing code against the DocHub API."
 ---
 
 # Generate documents with DocHub

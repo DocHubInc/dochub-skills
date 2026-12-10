@@ -1,6 +1,6 @@
 ---
 name: dochub-upload-documents
-description: "Upload a file from the user's device into their DocHub account using DocHub's in-chat upload card. Use when the user wants to upload, add, or import a local file, such as a PDF, to DocHub; not for files already in DocHub, generating new documents, or importing from web links."
+description: "Upload a file from the user's device into their own DocHub account through the DocHub MCP tools, using DocHub's in-chat upload card. Use when the user wants to upload, add, or import a local file, such as a PDF, to DocHub; not for files already in DocHub, generating new documents, importing from web links, or writing code that uploads files through the DocHub API."
 ---
 
 # Upload documents to DocHub
