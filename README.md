@@ -150,6 +150,38 @@ your agent's MCP config. For Claude Code, that is `.mcp.json` in the project roo
 
 If nothing shows up, see [Troubleshooting](#troubleshooting).
 
+## What your agent can do in your account
+
+With the MCP connected, your agent works with the documents, templates, form fields and sign
+requests in your DocHub account on your behalf.
+
+- **Generate documents.** Draft a PDF (a contract, agreement, invoice, lease, NDA, letter, receipt,
+  or another document type) from a plain-language description. The finished PDF is saved to your
+  DocHub account, and your agent can revise it in follow-up requests ("change the rate to $175",
+  "add a signature line for the contractor").
+- **Find and view documents.** Search your documents by title, labels, owner, dates, or template
+  status, and open a document's details with a link and, in clients that display DocHub's cards,
+  an inline PDF preview.
+- **Fill form fields.** List a document's form fields and fill in text, date, and checkbox fields
+  on documents you can edit.
+- **Send documents for signature.** Create a sign request from a document or a template, assign
+  form fields to each signer, adjust the title and invitation email, and send it. Your agent shows
+  you the recipients and invitation first, and sending happens only after you confirm.
+- **Track signatures.** Check who has viewed and signed, who is next in the signing order, and the
+  status of past sign requests.
+- **Upload files.** Add a file from your device to DocHub through an upload card shown in the
+  conversation (in clients that display the card).
+
+Example prompts:
+
+- *"Generate a one-page consulting agreement between Acme LLC and Jane Smith, starting November 1,
+  at $150 per hour."*
+- *"Find my documents with 'lease' in the title."*
+- *"Help me fill out the rental application form in my DocHub account."*
+- *"Send the offer letter for signature to alex@example.com."*
+- *"Who hasn't signed the NDA I sent last week?"*
+- *"I want to upload a PDF from my computer to DocHub."*
+
 ## Skills
 
 You don't call skills by name. The agent loads the right one from what you ask. The prompts below
