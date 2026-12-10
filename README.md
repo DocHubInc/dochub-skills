@@ -4,21 +4,34 @@ Agent skills for building **DocHub Public API integrations** with Claude Code, C
 other coding agents. The Claude Code, Cursor and Codex plugins in this repo also ship the official
 remote DocHub MCP at `https://dochub.com/mcp`.
 
+There are two kinds of skill here. **API skills** help your agent write code against the DocHub
+Public API. **Account skills** tell your agent how to work in your own DocHub account through the
+MCP: generate a PDF, fill form fields, send a document for signature, upload a file.
+
 This repository is the **source of truth** for DocHub's public agent skills.
 
 ## What's in here
 
 | Piece | What it does | Use it when |
 |-------|--------------|-------------|
-| **Skills** (`skills/`) | Short instructions that tell your agent which DocHub docs and OpenAPI files to read before writing code | You are **writing an integration**: your own app calls the DocHub Public API |
-| **Plugins** (Claude Code, Cursor, Codex) | Bundle the same skills with the `dochub` MCP server. The MCP lets the agent act in **your** DocHub account (list documents, fill fields, prepare and send sign requests) | You also want the agent to **do something in DocHub now**, not only write code |
+| **API skills** (`skills/`) | Short instructions that tell your agent which DocHub docs and OpenAPI files to read before writing code | You are **writing an integration**: your own app calls the DocHub Public API |
+| **Account skills** (`skills/`) | Instructions for using the DocHub MCP tools in your account: generating a PDF, filling form fields, sending a document for signature, uploading a file. They need the MCP | You want the agent to **do something in DocHub now** |
+| **Plugins** (Claude Code, Cursor, Codex) | Bundle all ten skills with the `dochub` MCP server. The MCP lets the agent act in **your** DocHub account (list documents, generate documents, fill fields, prepare and send sign requests) | You want the account skills, or both kinds in one install |
 
-The skills don't copy auth flows or endpoint parameters into the repo. They send the agent to
+The API skills don't copy auth flows or endpoint parameters into the repo. They send the agent to
 the live developer portal, so generated code follows the current API:
 
 - Docs: https://dev.dochub.com/docs/
 - Catalog of every docs page and API tag: https://dev.dochub.com/llms.txt
 - Full OpenAPI spec: https://dev.dochub.com/api-reference/openapi.yaml
+
+The account skills are the exception. They name MCP tools, parameters and result states, because
+they carry the rules for using those tools safely: when to ask before sending, what to do when a
+plan limit applies, how an upload finishes. The MCP server sends the same rules as its
+instructions, but a client may cut those short ([Claude Code keeps the first 4,096
+characters by default](https://code.claude.com/docs/en/mcp)), and DocHub's are longer than that. The skills
+make sure the rules reach your agent. [TOOLS.md](TOOLS.md) lists the tool names they mention, so
+the skills can be updated when a tool changes.
 
 The MCP uses OAuth. This repo contains no API keys, and you never paste one into it.
 
@@ -34,6 +47,11 @@ The MCP uses OAuth. This repo contains no API keys, and you never paste one into
 This uses the open-source [`skills`](https://www.npmjs.com/package/skills) installer. It installs
 the **skills only**, not the MCP. For the MCP too, use a [plugin](#install-the-plugin-skills--mcp)
 instead.
+
+The four account skills (`dochub-generate-documents`, `dochub-fill-form-fields`,
+`dochub-send-for-signature` and `dochub-upload-documents`) need the MCP, which this installer
+doesn't set up. To use them, install a plugin, or add the `.mcp.json` snippet under
+[Connect the MCP](#connect-the-mcp). Without the MCP they tell you it isn't connected and stop.
 
 Run it from the root of the project where you'll build the integration:
 
@@ -71,7 +89,7 @@ Where the skills end up for Claude Code:
 
 ## Install the plugin (skills + MCP)
 
-A plugin installs all six skills and registers the `dochub` MCP server in one step. Plugins are
+A plugin installs all ten skills and registers the `dochub` MCP server in one step. Plugins are
 available for Claude Code, Cursor and Codex.
 
 ### Claude Code
@@ -110,6 +128,15 @@ The plugin registers a remote MCP server named `dochub` at `https://dochub.com/m
 3. Once it shows as connected, ask the agent to act in your account, for example *"List my
    recent DocHub documents."*
 
+You sign in with your own DocHub account through OAuth 2.1, with DocHub as the authorization
+server. Sign-in happens on DocHub's pages, and the plugins never handle your DocHub password.
+
+- **Claude Team and Enterprise:** an organization Owner may need to enable the DocHub connector
+  for the organization before members can connect. Installing the plugin alone does not connect
+  your account.
+- **To disconnect,** remove the `dochub` server in your agent's MCP or connector settings. You can
+  also revoke the authorization from your DocHub account's security settings.
+
 To add the MCP **without** the plugin (for example after an `npx skills` install), add this to
 your agent's MCP config. For Claude Code, that is `.mcp.json` in the project root:
 
@@ -132,10 +159,54 @@ your agent's MCP config. For Claude Code, that is `.mcp.json` in the project roo
 
 If nothing shows up, see [Troubleshooting](#troubleshooting).
 
+## What your agent can do in your account
+
+With the MCP connected, your agent works with the documents, templates, form fields and sign
+requests in your DocHub account on your behalf.
+
+- **Generate documents.** Draft a PDF (a contract, agreement, invoice, lease, NDA, letter, receipt,
+  or another document type) from a plain-language description. The finished PDF is saved to your
+  DocHub account, and your agent can revise it in follow-up requests ("change the rate to $175",
+  "add a signature line for the contractor").
+- **Find and view documents.** Search your documents by title, labels, owner, dates, or template
+  status, and open a document's details with a link and, in clients that display DocHub's cards,
+  an inline PDF preview.
+- **Fill form fields.** List a document's form fields and fill in text, date, and checkbox fields
+  on documents you can edit.
+- **Send documents for signature.** Create a sign request from a document or a template, assign
+  form fields to each signer, adjust the title and invitation email, and send it. Your agent shows
+  you the recipients and invitation first, and sending happens only after you confirm.
+- **Track signatures.** Check who has viewed and signed, who is next in the signing order, and the
+  status of past sign requests.
+- **Upload files.** Add a file from your device to DocHub through an upload card shown in the
+  conversation (in clients that display the card).
+
+Example prompts:
+
+- *"Generate a one-page consulting agreement between Acme LLC and Jane Smith, starting November 1,
+  at $150 per hour."*
+- *"Find my documents with 'lease' in the title."*
+- *"Help me fill out the rental application form in my DocHub account."*
+- *"Send the offer letter for signature to alex@example.com."*
+- *"Who hasn't signed the NDA I sent last week?"*
+- *"I want to upload a PDF from my computer to DocHub."*
+
+### Plan limits and client support
+
+- Some actions, such as document generation and uploads, are subject to the limits of your DocHub
+  plan. When a plan limit applies, your agent relays DocHub's message along with an upgrade link.
+- The upload card and the inline PDF preview appear in clients that display DocHub's cards (such
+  as the Claude apps' chat). In clients that don't, such as Claude Code sessions, everything else
+  works the same, and files can be uploaded at [dochub.com](https://dochub.com) instead.
+
 ## Skills
 
 You don't call skills by name. The agent loads the right one from what you ask. The prompts below
 are examples of requests that trigger each skill.
+
+### API skills
+
+For writing code against the DocHub Public API.
 
 | Skill | Covers | Example prompt |
 |-------|--------|----------------|
@@ -146,8 +217,19 @@ are examples of requests that trigger each skill.
 | `dochub-webhooks` | Webhook receivers, verification, events and endpoint management | *"Add a webhook endpoint that updates our DB when a document is signed."* |
 | `dochub-docs` | Looking up any doc page or OpenAPI tag through `llms.txt` | *"What fields does the DocHub sign request response include?"* |
 
+### Account skills (need the MCP)
+
+For acting in your own DocHub account through the DocHub MCP tools.
+
+| Skill | Covers | Example prompt |
+|-------|--------|----------------|
+| `dochub-generate-documents` | Drafting a new PDF and revising one generated earlier in the conversation | *"Generate a one-page consulting agreement with DocHub between Acme LLC and Jane Smith at $150 per hour."* |
+| `dochub-fill-form-fields` | Filling in a document's text, date, and checkbox fields | *"Help me fill out the rental application form in my DocHub account."* |
+| `dochub-send-for-signature` | Preparing a sign request, assigning signers and fields, sending once you approve, and checking who has signed | *"Send the offer letter in my DocHub account to alex@example.com for signature."* |
+| `dochub-upload-documents` | Adding a file from your device to DocHub with the upload card | *"I want to upload a PDF from my computer to DocHub."* |
+
 Each skill is a single `SKILL.md` in [`skills/`](skills/). Read them to see exactly what the agent
-is told.
+is told. [TOOLS.md](TOOLS.md) lists the MCP tool names the account skills refer to.
 
 ## Quick start
 
@@ -173,13 +255,13 @@ npx skills update
 ```
 
 ```bash
-npx skills remove dochub-auth dochub-best-practices dochub-docs dochub-documents dochub-sign-requests dochub-webhooks
+npx skills remove dochub-auth dochub-best-practices dochub-docs dochub-documents dochub-fill-form-fields dochub-generate-documents dochub-send-for-signature dochub-sign-requests dochub-upload-documents dochub-webhooks
 ```
 
 If you installed with `-g`, remove them globally:
 
 ```bash
-npx skills remove -g dochub-auth dochub-best-practices dochub-docs dochub-documents dochub-sign-requests dochub-webhooks
+npx skills remove -g dochub-auth dochub-best-practices dochub-docs dochub-documents dochub-fill-form-fields dochub-generate-documents dochub-send-for-signature dochub-sign-requests dochub-upload-documents dochub-webhooks
 ```
 
 Use `npx skills list` to see what's installed (add `-g` for global installs).
@@ -224,6 +306,33 @@ for all plugin commands.
 Open **Customize** in the Cursor sidebar to see and manage installed plugins, including `dochub`.
 See [Cursor plugins](https://cursor.com/docs/plugins).
 
+## Data flow and privacy
+
+This section is about the MCP connection. The API skills only point your agent at DocHub's public
+developer docs, and an integration you build with them calls the DocHub API with your own
+credentials.
+
+Everything your agent does in your DocHub account is served by DocHub's MCP server at
+`https://dochub.com/mcp`. This repo contains no executable code: it holds plugin manifests, a
+pointer to that server, skills (Markdown instructions that tell your agent how to use DocHub's
+tools and docs), and documentation.
+
+- **Where requests go.** When you ask your agent to work with your DocHub account, it sends each
+  request to DocHub's hosted MCP server at `https://dochub.com/mcp`, and DocHub's API carries it
+  out. Depending on what you ask, a request can include the details of a document to generate,
+  form-field values, signer names and email addresses, and document identifiers. These requests go
+  only to DocHub.
+- **File uploads.** If you upload a file from your device, the upload card shown in the
+  conversation sends it directly to DocHub's storage using an upload link issued by DocHub's
+  server. The file does not pass through the model.
+- **Authentication.** You sign in with your own DocHub account through OAuth 2.1, with DocHub as
+  the authorization server. Sign-in happens on DocHub's pages, and the plugins never handle your
+  DocHub password. This repo contains no API keys or tokens.
+- **How DocHub handles your data.** What DocHub does with data after it receives it, including its
+  use of service providers, is described in the
+  [DocHub Privacy Notice](https://legal.dochub.com/privacy-notice). Use of DocHub is governed by
+  the [Terms of Service](https://legal.dochub.com/terms).
+
 ## Troubleshooting
 
 ### Skills installed with `npx skills` don't appear in Claude Code
@@ -262,6 +371,12 @@ Then start a new Claude Code session.
 
 - Run `/mcp` (Claude Code) or open your agent's MCP settings and sign in to `dochub` again.
 - Make sure you sign in to the DocHub account you want the agent to act in.
+
+## Support and feedback
+
+- For help with DocHub itself, visit the [DocHub Help Center](https://help.dochub.com/).
+  Documentation is in the [knowledge base](https://help.dochub.com/knowledge-base).
+- For a problem with these skills or plugins, open an issue on this repository.
 
 ## License
 

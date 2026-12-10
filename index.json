@@ -17,7 +17,7 @@
     },
     {
       "name": "dochub-documents",
-      "description": "Use when creating, uploading, importing or copying documents, listing or managing documents and document roles, or fetching PDF URLs. Read the portal guides and OpenAPI.",
+      "description": "Use when working with DocHub documents or templates in code: uploading a file, importing one from a URL, copying a document or template, listing documents, managing document roles, or downloading a PDF, including the signed PDF. Read the portal guides and OpenAPI.",
       "files": ["SKILL.md"]
     },
     {
@@ -28,6 +28,26 @@
     {
       "name": "dochub-docs",
       "description": "Use when looking up DocHub Public API documentation or OpenAPI. Fetch llms.txt, then the linked markdown docs and per-tag OpenAPI YAML — do not invent paths or fetch Scalar HTML for operation detail.",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "dochub-generate-documents",
+      "description": "Draft a new PDF document in the user's own DocHub account through the DocHub MCP tools, such as a contract, agreement, invoice, lease, NDA, letter, or receipt, from the user's description, and revise a document DocHub generated earlier in the conversation. Use when the user asks to draft, write up, or generate one of these documents in or with DocHub; not for editing other existing documents, for sending documents for signature, or for writing code against the DocHub API.",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "dochub-fill-form-fields",
+      "description": "Fill in the form fields of a document in the user's own DocHub account through the DocHub MCP tools: text, date, and checkbox fields the user completes themselves. Use when the user wants to fill out or complete a form in DocHub, set or change field values on a DocHub document, or asks what fields a document has; not for drafting new documents, assigning fields to signers, sending documents for signature, or writing code against the DocHub API.",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "dochub-send-for-signature",
+      "description": "Send a document in the user's own DocHub account out for e-signature through the DocHub MCP tools: prepare a sign request from a document or a template, assign form fields to signers, send it once the user approves, and check who has signed. Use when the user wants other people to sign a document in DocHub or asks about the status of a DocHub sign request; not for drafting a document, uploading a file, filling in a form the user completes themselves, or writing code that sends sign requests through the DocHub API.",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "dochub-upload-documents",
+      "description": "Upload a file from the user's device into their own DocHub account through the DocHub MCP tools, using DocHub's in-chat upload card. Use when the user wants to upload, add, or import a local file, such as a PDF, to DocHub; not for files already in DocHub, generating new documents, importing from web links, or writing code that uploads files through the DocHub API.",
       "files": ["SKILL.md"]
     }
   ]
