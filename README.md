@@ -128,6 +128,15 @@ The plugin registers a remote MCP server named `dochub` at `https://dochub.com/m
 3. Once it shows as connected, ask the agent to act in your account, for example *"List my
    recent DocHub documents."*
 
+You sign in with your own DocHub account through OAuth 2.1, with DocHub as the authorization
+server. Sign-in happens on DocHub's pages, and the plugins never handle your DocHub password.
+
+- **Claude Team and Enterprise:** an organization Owner may need to enable the DocHub connector
+  for the organization before members can connect. Installing the plugin alone does not connect
+  your account.
+- **To disconnect,** remove the `dochub` server in your agent's MCP or connector settings. You can
+  also revoke the authorization from your DocHub account's security settings.
+
 To add the MCP **without** the plugin (for example after an `npx skills` install), add this to
 your agent's MCP config. For Claude Code, that is `.mcp.json` in the project root:
 
@@ -181,6 +190,14 @@ Example prompts:
 - *"Send the offer letter for signature to alex@example.com."*
 - *"Who hasn't signed the NDA I sent last week?"*
 - *"I want to upload a PDF from my computer to DocHub."*
+
+### Plan limits and client support
+
+- Some actions, such as document generation and uploads, are subject to the limits of your DocHub
+  plan. When a plan limit applies, your agent relays DocHub's message along with an upgrade link.
+- The upload card and the inline PDF preview appear in clients that display DocHub's cards (such
+  as the Claude apps' chat). In clients that don't, such as Claude Code sessions, everything else
+  works the same, and files can be uploaded at [dochub.com](https://dochub.com) instead.
 
 ## Skills
 
@@ -289,6 +306,33 @@ for all plugin commands.
 Open **Customize** in the Cursor sidebar to see and manage installed plugins, including `dochub`.
 See [Cursor plugins](https://cursor.com/docs/plugins).
 
+## Data flow and privacy
+
+This section is about the MCP connection. The API skills only point your agent at DocHub's public
+developer docs, and an integration you build with them calls the DocHub API with your own
+credentials.
+
+Everything your agent does in your DocHub account is served by DocHub's MCP server at
+`https://dochub.com/mcp`. This repo contains no executable code: it holds plugin manifests, a
+pointer to that server, skills (Markdown instructions that tell your agent how to use DocHub's
+tools and docs), and documentation.
+
+- **Where requests go.** When you ask your agent to work with your DocHub account, it sends each
+  request to DocHub's hosted MCP server at `https://dochub.com/mcp`, and DocHub's API carries it
+  out. Depending on what you ask, a request can include the details of a document to generate,
+  form-field values, signer names and email addresses, and document identifiers. These requests go
+  only to DocHub.
+- **File uploads.** If you upload a file from your device, the upload card shown in the
+  conversation sends it directly to DocHub's storage using an upload link issued by DocHub's
+  server. The file does not pass through the model.
+- **Authentication.** You sign in with your own DocHub account through OAuth 2.1, with DocHub as
+  the authorization server. Sign-in happens on DocHub's pages, and the plugins never handle your
+  DocHub password. This repo contains no API keys or tokens.
+- **How DocHub handles your data.** What DocHub does with data after it receives it, including its
+  use of service providers, is described in the
+  [DocHub Privacy Notice](https://legal.dochub.com/privacy-notice). Use of DocHub is governed by
+  the [Terms of Service](https://legal.dochub.com/terms).
+
 ## Troubleshooting
 
 ### Skills installed with `npx skills` don't appear in Claude Code
@@ -327,6 +371,12 @@ Then start a new Claude Code session.
 
 - Run `/mcp` (Claude Code) or open your agent's MCP settings and sign in to `dochub` again.
 - Make sure you sign in to the DocHub account you want the agent to act in.
+
+## Support and feedback
+
+- For help with DocHub itself, visit the [DocHub Help Center](https://help.dochub.com/).
+  Documentation is in the [knowledge base](https://help.dochub.com/knowledge-base).
+- For a problem with these skills or plugins, open an issue on this repository.
 
 ## License
 
