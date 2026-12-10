@@ -1,6 +1,6 @@
 {
   "name": "dochub",
-  "description": "Agent skills for DocHub Public API integrations, plus the official remote MCP for documents and e-sign.",
+  "description": "Generate PDF documents, fill form fields, and send documents for e-signature with your DocHub account, plus skills for building DocHub Public API integrations.",
   "version": "1.1.0",
   "author": {
     "name": "DocHub",
@@ -15,8 +15,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "DocHub",
-    "shortDescription": "DocHub API integrations",
-    "longDescription": "Agent skills for building DocHub Public API integrations, plus the official remote MCP for documents and e-sign.",
+    "shortDescription": "DocHub documents, e-signature and API integrations",
+    "longDescription": "Generate PDF documents, fill form fields, and send documents for e-signature with your DocHub account, plus skills for building DocHub Public API integrations.",
     "developerName": "DocHub",
     "category": "Developer Tools",
     "capabilities": ["Read", "Write"],
