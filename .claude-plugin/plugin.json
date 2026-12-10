@@ -11,6 +11,11 @@
   "homepage": "https://dev.dochub.com/docs/build-with-ai",
   "repository": "https://github.com/DocHubInc/dochub-skills",
   "license": "MIT",
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://help.dochub.com/knowledge-base",
+  "supportUrl": "https://help.dochub.com/",
+  "privacyPolicyUrl": "https://legal.dochub.com/privacy-notice",
+  "termsOfServiceUrl": "https://legal.dochub.com/terms",
   "keywords": ["dochub", "e-signature", "documents", "webhooks", "oauth"],
   "skills": [
     "./skills/dochub-best-practices",
