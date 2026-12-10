@@ -7,6 +7,10 @@ description: "Draft a new PDF document in the user's own DocHub account through 
 
 DocHub can draft a PDF from a plain-language request: a contract, agreement, invoice, lease, NDA, letter, receipt, or another type of document. The finished document is saved to the user's DocHub account.
 
+## Needs the DocHub MCP tools
+
+This skill works through the DocHub MCP tools, whose names start with `dochub_`. If none are available in this session, tell the user the DocHub MCP server isn't connected, point them to https://github.com/DocHubInc/dochub-skills#connect-the-mcp, and stop. Do not try to do the task another way. If the user wants code that calls the DocHub API instead, the DocHub API skills cover that.
+
 ## Generate a new document
 
 1. **Collect what the document needs.** Before generating, make sure you have the information a usable document needs, for example the parties, dates, amounts, and terms that apply to that kind of document. Ask the user for anything that is missing, rather than generating from a request that leaves key details out.

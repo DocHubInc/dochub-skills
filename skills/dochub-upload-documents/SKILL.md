@@ -9,6 +9,10 @@ Files reach DocHub through an upload card shown in the conversation. The user pi
 
 This is for files on the user's device. It is not for files already in DocHub (find those with the document listing tool, which can filter by title), for generating new documents, or for importing from web links.
 
+## Needs the DocHub MCP tools
+
+This skill works through the DocHub MCP tools, whose names start with `dochub_`. If none are available in this session, tell the user the DocHub MCP server isn't connected, point them to https://github.com/DocHubInc/dochub-skills#connect-the-mcp, and stop. Do not try to do the task another way. If the user wants code that calls the DocHub API instead, the DocHub API skills cover that.
+
 ## First, check the host
 
 Some hosts, such as Claude Code sessions, don't display the upload card. If you know you are in one, or the user tells you no card appeared, do not open the card or send the user to a button that isn't there. Say plainly that the in-chat upload card isn't available there, and ask the user to upload the file at dochub.com instead. Once the file is in their account, you can find it with the document listing tool. You have no other way to upload a file for them.

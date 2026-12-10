@@ -7,6 +7,10 @@ description: "Send a document in the user's own DocHub account out for e-signatu
 
 A sign request sends a document to one or more signers for electronic signature. Create it as a draft, prepare it, and send it only when the user asks. Creating a draft sends nothing to anyone.
 
+## Needs the DocHub MCP tools
+
+This skill works through the DocHub MCP tools, whose names start with `dochub_`. If none are available in this session, tell the user the DocHub MCP server isn't connected, point them to https://github.com/DocHubInc/dochub-skills#connect-the-mcp, and stop. Do not try to do the task another way. If the user wants code that calls the DocHub API instead, the DocHub API skills cover that.
+
 ## Create the draft
 
 Collect what creation needs: which document or template to use, and each signer's email address. Then create the draft right away.

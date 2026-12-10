@@ -7,6 +7,10 @@ description: "Fill in the form fields of a document in the user's own DocHub acc
 
 This fills fields the user completes themselves on a document already in their DocHub account. Assigning fields to other signers and sending for signature are a different workflow.
 
+## Needs the DocHub MCP tools
+
+This skill works through the DocHub MCP tools, whose names start with `dochub_`. If none are available in this session, tell the user the DocHub MCP server isn't connected, point them to https://github.com/DocHubInc/dochub-skills#connect-the-mcp, and stop. Do not try to do the task another way. If the user wants code that calls the DocHub API instead, the DocHub API skills cover that.
+
 ## Find the document and list its fields
 
 1. If the document isn't already identified, find it with the document listing, which can filter by title. If more than one document matches, ask the user which one they mean rather than picking.
