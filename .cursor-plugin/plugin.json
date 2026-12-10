@@ -17,7 +17,11 @@
     "./skills/dochub-documents",
     "./skills/dochub-sign-requests",
     "./skills/dochub-webhooks",
-    "./skills/dochub-docs"
+    "./skills/dochub-docs",
+    "./skills/dochub-generate-documents",
+    "./skills/dochub-fill-form-fields",
+    "./skills/dochub-send-for-signature",
+    "./skills/dochub-upload-documents"
   ],
   "mcpServers": "mcp.json"
 }
