@@ -25,13 +25,8 @@ Fetch only the pages for the steps you are implementing:
 - https://dev.dochub.com/api-reference/tag/formfields/list-document-formfields.md — list fields
 - https://dev.dochub.com/api-reference/tag/formfields/bulk-update-formfields.md — assign fields to roles, fill sender fields
 - https://dev.dochub.com/api-reference/tag/sign-requests/create-sign-request.md — create and send
-- https://dev.dochub.com/api-reference/tag/sign-requests/send-sign-request.md — send a draft
-- https://dev.dochub.com/api-reference/tag/sign-requests/create-sign-request-batch.md — bulk send
-- https://dev.dochub.com/api-reference/tag/sign-requests/get-sign-request-batch.md — bulk send status
 - https://dev.dochub.com/api-reference/tag/sign-requests/get-sign-request.md — status of one sign request
-- https://dev.dochub.com/api-reference/tag/sign-requests/list-sign-requests.md — list and filter
-- https://dev.dochub.com/api-reference/tag/sign-requests/resend-sign-request-email-to-signer.md — resend an invitation
-- https://dev.dochub.com/api-reference/tag/sign-requests/void-sign-request.md — void
+- List, bulk send, send a draft, resend or void: https://dev.dochub.com/api-reference/tag/sign-requests.md — links to every sign-request endpoint page
 - https://dev.dochub.com/api-reference/tag/documents/get-compiled-pdf-download-url.md — download the signed PDF
 - Every other endpoint: https://dev.dochub.com/api-reference/llms.txt
 
