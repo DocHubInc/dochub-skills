@@ -10,15 +10,16 @@ This repository is the **source of truth** for DocHub's public agent skills.
 
 | Piece | What it does | Use it when |
 |-------|--------------|-------------|
-| **Skills** (`skills/`) | Short instructions that tell your agent which DocHub docs and OpenAPI files to read before writing code | You are **writing an integration**: your own app calls the DocHub Public API |
+| **Skills** (`skills/`) | Short instructions that tell your agent which DocHub docs and endpoint pages to read before writing code | You are **writing an integration**: your own app calls the DocHub Public API |
 | **Plugins** (Claude Code, Cursor, Codex) | Bundle the same skills with the `dochub` MCP server. The MCP lets the agent act in **your** DocHub account (list documents, fill fields, prepare and send sign requests) | You also want the agent to **do something in DocHub now**, not only write code |
 
 The skills don't copy auth flows or endpoint parameters into the repo. They send the agent to
 the live developer portal, so generated code follows the current API:
 
 - Docs: https://dev.dochub.com/docs/
-- Catalog of every docs page and API tag: https://dev.dochub.com/llms.txt
-- Full OpenAPI spec: https://dev.dochub.com/api-reference/openapi.yaml
+- Catalog of every docs page: https://dev.dochub.com/llms.txt
+- List of every API endpoint, with a link to its Markdown page: https://dev.dochub.com/api-reference/llms.txt
+- Full OpenAPI spec, for exact schemas or client generation: https://dev.dochub.com/api-reference/openapi.yaml
 
 The MCP uses OAuth. This repo contains no API keys, and you never paste one into it.
 
@@ -139,12 +140,12 @@ are examples of requests that trigger each skill.
 
 | Skill | Covers | Example prompt |
 |-------|--------|----------------|
-| `dochub-best-practices` | Entry point: picks which docs and OpenAPI to read; API key vs OAuth; when to use MCP instead of code | *"I want to add DocHub e-signing to our app. Where do I start?"* |
+| `dochub-best-practices` | Entry point: picks which docs and endpoint pages to read; API key vs OAuth; when to use MCP instead of code | *"I want to add DocHub e-signing to our app. Where do I start?"* |
 | `dochub-auth` | API key and OAuth 2.0 setup | *"Add DocHub OAuth login to this Express app."* |
 | `dochub-documents` | Listing and managing documents and document roles, fetching PDF URLs | *"Write a helper that lists my DocHub documents and downloads the PDF."* |
 | `dochub-sign-requests` | Creating, listing, bulk-sending, resending and voiding sign requests | *"Send a sign request from template X to a list of signers."* |
 | `dochub-webhooks` | Webhook receivers, verification, events and endpoint management | *"Add a webhook endpoint that updates our DB when a document is signed."* |
-| `dochub-docs` | Looking up any doc page or OpenAPI tag through `llms.txt` | *"What fields does the DocHub sign request response include?"* |
+| `dochub-docs` | Looking up any doc page or API endpoint through the `llms.txt` lists | *"What fields does the DocHub sign request response include?"* |
 
 Each skill is a single `SKILL.md` in [`skills/`](skills/). Read them to see exactly what the agent
 is told.
@@ -159,7 +160,7 @@ After installing, in a new agent session inside your project:
 The agent should:
 
 1. Read the auth docs and pick OAuth (`dochub-auth`).
-2. Fetch the Sign Requests OpenAPI tag and write the client call (`dochub-sign-requests`).
+2. Read the Send Sign Request guide and the endpoint pages it needs, then write the client call (`dochub-sign-requests`).
 3. Read the webhook receiving and events docs and write the receiver (`dochub-webhooks`).
 
 Keep credentials in your app's own environment variables or secret manager. Never commit them.

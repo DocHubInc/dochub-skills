@@ -2,8 +2,8 @@
 name: dochub-sign-requests
 description: >-
   Use when building or debugging sign-request flows. Read the portal Send Sign
-  Request guide first, then the OpenAPI; do not restate request parameters from
-  memory.
+  Request guide first, then the endpoint pages; do not restate request
+  parameters from memory.
 ---
 
 # Sign requests
@@ -13,17 +13,22 @@ description: >-
 - https://dev.dochub.com/docs/guides/send-sign-request.md — the whole flow: find the documentId, assign its fields to signers, send (signing order, prefilled values), wait for signatures by webhook or polling, download the signed PDF
 - Document not in DocHub yet? Create it first: https://dev.dochub.com/docs/guides/create-a-document.md
 
-Build create / list / bulk / resend / void flows from the **published OpenAPI** on the developer portal. Do not copy parameter lists into the user’s code from memory — fetch the YAML and follow it.
+Build create / list / bulk / resend / void flows from the **endpoint pages** on the developer portal. Do not copy parameter lists into the user’s code from memory — fetch the page and follow it.
 
-## OpenAPI
+## Endpoints
 
-Fetch the tag YAML for the step you are implementing:
+Fetch only the pages for the steps you are implementing:
 
-- https://dev.dochub.com/api-reference/tag/sign-requests.yaml — send, status, resend, void, bulk
-- https://dev.dochub.com/api-reference/tag/document-roles.yaml — list and create roles
-- https://dev.dochub.com/api-reference/tag/formfields.yaml — list fields, assign them to roles, fill sender fields
-- https://dev.dochub.com/api-reference/tag/documents.yaml — find the document, download the signed PDF
-- Catalog of every tag: https://dev.dochub.com/llms.txt
+- https://dev.dochub.com/api-reference/tag/documents/list-documents.md — find the document
+- https://dev.dochub.com/api-reference/tag/document-roles/list-document-roles.md — list roles
+- https://dev.dochub.com/api-reference/tag/document-roles/create-document-role.md — create a role
+- https://dev.dochub.com/api-reference/tag/formfields/list-document-formfields.md — list fields
+- https://dev.dochub.com/api-reference/tag/formfields/bulk-update-formfields.md — assign fields to roles, fill sender fields
+- https://dev.dochub.com/api-reference/tag/sign-requests/create-sign-request.md — create and send
+- https://dev.dochub.com/api-reference/tag/sign-requests/get-sign-request.md — status of one sign request
+- List, bulk send, send a draft, resend or void: https://dev.dochub.com/api-reference/tag/sign-requests.md — links to every sign-request endpoint page
+- https://dev.dochub.com/api-reference/tag/documents/get-compiled-pdf-download-url.md — download the signed PDF
+- Every other endpoint: https://dev.dochub.com/api-reference/llms.txt
 
 ## Auth
 
@@ -31,7 +36,7 @@ Sign-request calls need the right scheme: see `dochub-auth` (overview: https://d
 
 ## Agent behavior
 
-1. Read the Send Sign Request guide, then fetch the tag YAML for each step above for exact parameters before writing client code.
+1. Read the Send Sign Request guide, then fetch the endpoint page for each call you will make before writing client code.
 2. Prefer current operations described there; treat any marked deprecated as fallback only.
 3. Recommend webhooks for reliable status: see `dochub-webhooks`.
 4. Before you finish, offer to test the flow with one real send, and send only if the user agrees: DocHub has no test mode, so a send emails real people from their account. If they agree:
