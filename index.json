@@ -2,32 +2,32 @@
   "skills": [
     {
       "name": "dochub-best-practices",
-      "description": "Guides DocHub Public API integration decisions: which portal docs and OpenAPI to read, when to use API key vs OAuth, sign requests, documents, and webhooks. Use when building or reviewing any DocHub Public API integration.",
+      "description": "Guides DocHub Public API integration decisions: which portal docs and endpoint pages to read, when to use API key vs OAuth, sign requests, documents, and webhooks. Use when building or reviewing any DocHub Public API integration.",
       "files": ["SKILL.md"]
     },
     {
       "name": "dochub-auth",
-      "description": "Use when implementing DocHub Public API authentication (API keys or OAuth 2.0). Points to portal auth docs and OpenAPI — do not invent flows from memory.",
+      "description": "Use when implementing DocHub Public API authentication (API keys or OAuth 2.0). Points to portal auth docs and endpoint pages — do not invent flows from memory.",
       "files": ["SKILL.md"]
     },
     {
       "name": "dochub-sign-requests",
-      "description": "Use when building or debugging sign-request flows. Read the portal Send Sign Request guide first, then the OpenAPI; do not restate request parameters from memory.",
+      "description": "Use when building or debugging sign-request flows. Read the portal Send Sign Request guide first, then the endpoint pages; do not restate request parameters from memory.",
       "files": ["SKILL.md"]
     },
     {
       "name": "dochub-documents",
-      "description": "Use when creating, uploading, importing or copying documents, listing or managing documents and document roles, or fetching PDF URLs. Read the portal guides and OpenAPI.",
+      "description": "Use when creating, uploading, importing or copying documents, listing or managing documents and document roles, or fetching PDF URLs. Read the portal guides and endpoint pages.",
       "files": ["SKILL.md"]
     },
     {
       "name": "dochub-webhooks",
-      "description": "Use when adding webhook receivers or managing webhook endpoints. Read portal webhook docs and OpenAPI.",
+      "description": "Use when adding webhook receivers or managing webhook endpoints. Read portal webhook docs and endpoint pages.",
       "files": ["SKILL.md"]
     },
     {
       "name": "dochub-docs",
-      "description": "Use when looking up DocHub Public API documentation or OpenAPI. Fetch llms.txt, then the linked markdown docs and per-tag OpenAPI YAML — do not invent paths or fetch Scalar HTML for operation detail.",
+      "description": "Use when looking up DocHub Public API documentation, endpoints or OpenAPI. Fetch the endpoint list, then the Markdown page of each endpoint — do not invent paths or fetch HTML pages for endpoint detail.",
       "files": ["SKILL.md"]
     }
   ]
